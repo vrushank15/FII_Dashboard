@@ -1,0 +1,10 @@
+# Python's private toolbox: recreate with the steps in README.md
+.venv/
+__pycache__/
+*.pyc
+# Raw downloaded pages and half-written files
+raw_cache/
+*.tmp
+# Your own NSDL downloads (the figures are kept in data/)
+nsdl_files/*
+!nsdl_files/.gitkeep

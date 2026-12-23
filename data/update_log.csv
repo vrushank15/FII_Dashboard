@@ -1,0 +1,100 @@
+﻿time,step,status,message
+2026-12-17 17:28:08,MSEI provisional,OK,page still shows 2026-12-16; we only save from 2026-12-17
+2026-12-17 17:28:09,NSDL file,OK,"Archive_Data_12_17_2026_16_12_30.xls: 2026-11, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-17 17:28:10,NSDL file,OK,no new files
+2026-12-17 17:51:46,MSEI provisional,ERROR,could not open the page: ReadTimeout
+2026-12-17 17:51:46,NSDL file,OK,no new files
+2026-12-17 17:52:47,MSEI provisional,ERROR,could not open the page: ReadTimeout
+2026-12-17 17:52:47,NSDL file,OK,no new files
+2026-12-17 17:54:57,NSDL file,OK,"Archive_Data_12_17_2026_17_12_38.xls: 2024-12, 21 dates, 525 rows added, 0 rows changed, all checks passed"
+2026-12-17 18:04:10,NSDL file,OK,no new files
+2026-12-17 18:10:50,NSDL file,OK,"Archive_Data_12_17_2026_16_12_30.xls: 2026-11 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-17 18:10:50,NSDL file,OK,"Archive_Data_12_17_2026_17_12_38.xls: 2024-12 from NSDL, 21 dates, 525 rows added, 0 rows changed, all checks passed"
+2026-12-17 18:10:50,NSDL file,OK,"cdsl_dec2024.html: 2024-12 from CDSL, 21 dates, 0 rows added, 0 rows changed, all checks passed"
+2026-12-17 18:10:50,NSDL file,OK,"cdsl_apr2021.html: 2021-04 from CDSL, 17 dates, 425 rows added, 0 rows changed, all checks passed"
+2026-12-17 18:10:51,NSDL file,OK,no new files
+2026-12-17 23:43:00,MSEI provisional,OK,"page shows 2026-12-17: 2 rows added, 0 differences logged"
+2026-12-17 23:43:00,NSDL file,OK,no new files
+2026-12-17 23:43:02,CDSL actual,OK,"page shows 2026-12-17: 25 rows added, 0 rows changed"
+2026-12-17 23:53:18,Dashboard,OK,Dashboard.html rebuilt with 58 reporting dates
+2026-12-17 23:55:56,Dashboard,OK,Dashboard.html rebuilt with 58 reporting dates
+2026-12-17 23:57:37,Dashboard,OK,Dashboard.html rebuilt with 58 reporting dates
+2026-12-23 12:11:34,MSEI provisional,OK,"page shows 2026-12-22: 2 rows added, 0 differences logged"
+2026-12-23 12:11:34,NSDL file,OK,"Archive_Data_12_23_2026_10_12_47.xls: 2021-05 from NSDL, 19 dates, 247 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:34,NSDL file,OK,"Archive_Data_12_23_2026_11_12_47.xls: 2021-06 from NSDL, 22 dates, 286 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:34,NSDL file,OK,"Archive_Data_12_23_2026_11_12_9.xls: 2021-07 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:35,NSDL file,OK,"Archive_Data_12_23_2026_11_12_26.xls: 2021-08 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:35,NSDL file,OK,"Archive_Data_12_23_2026_11_12_50.xls: 2021-09 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:35,NSDL file,OK,"Archive_Data_12_23_2026_11_12_31.xls: 2021-11 from NSDL, 19 dates, 247 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:35,NSDL file,OK,"Archive_Data_12_23_2026_11_12_5.xls: 2021-12 from NSDL, 23 dates, 299 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:35,NSDL file,OK,"Archive_Data_12_23_2026_11_12_20.xls: 2022-02 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:36,NSDL file,OK,"Archive_Data_12_23_2026_11_12_38.xls: 2022-03 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:36,NSDL file,OK,"Archive_Data_12_23_2026_11_12_52.xls: 2022-04 from NSDL, 18 dates, 234 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:36,NSDL file,OK,"Archive_Data_12_23_2026_11_12_9 (1).xls: 2022-05 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:36,NSDL file,OK,"Archive_Data_12_23_2026_11_12_53.xls: 2022-06 from NSDL, 22 dates, 286 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:37,NSDL file,OK,"Archive_Data_12_23_2026_11_12_10.xls: 2022-07 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:37,NSDL file,OK,"Archive_Data_12_23_2026_11_12_2.xls: 2022-08 from NSDL, 19 dates, 247 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:37,NSDL file,OK,"Archive_Data_12_23_2026_11_12_18.xls: 2022-09 from NSDL, 22 dates, 286 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:37,NSDL file,OK,"Archive_Data_12_23_2026_11_12_33.xls: 2022-10 from NSDL, 18 dates, 234 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:38,NSDL file,OK,"Archive_Data_12_23_2026_11_12_52 (1).xls: 2022-11 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:38,NSDL file,OK,"Archive_Data_12_23_2026_11_12_12.xls: 2022-12 from NSDL, 22 dates, 286 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:38,NSDL file,OK,"Archive_Data_12_23_2026_11_12_28.xls: 2023-01 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:38,NSDL file,OK,"Archive_Data_12_23_2026_11_12_21.xls: 2023-02 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:38,NSDL file,OK,"Archive_Data_12_23_2026_11_12_21 (1).xls: 2023-03 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:39,NSDL file,OK,"Archive_Data_12_23_2026_11_12_35.xls: 2023-04 from NSDL, 17 dates, 221 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:39,NSDL file,OK,"Archive_Data_12_23_2026_11_12_48 (1).xls: 2023-05 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:39,NSDL file,OK,"Archive_Data_12_23_2026_11_12_0.xls: 2023-06 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:39,NSDL file,OK,"Archive_Data_12_23_2026_11_12_39.xls: 2023-07 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:40,NSDL file,OK,"Archive_Data_12_23_2026_11_12_51.xls: 2023-08 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:40,NSDL file,OK,"Archive_Data_12_23_2026_11_12_4.xls: 2023-09 from NSDL, 19 dates, 247 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:40,NSDL file,OK,"Archive_Data_12_23_2026_11_12_11.xls: 2023-10 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:40,NSDL file,OK,"Archive_Data_12_23_2026_11_12_29.xls: 2023-11 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:41,NSDL file,OK,"Archive_Data_12_23_2026_11_12_44.xls: 2023-12 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:41,NSDL file,OK,"Archive_Data_12_23_2026_11_12_55.xls: 2024-01 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:41,NSDL file,OK,"Archive_Data_12_23_2026_11_12_15.xls: 2024-02 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:42,NSDL file,OK,"Archive_Data_12_23_2026_11_12_29 (1).xls: 2024-03 from NSDL, 18 dates, 234 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:42,NSDL file,OK,"Archive_Data_12_23_2026_12_12_41.xls: 2024-04 from NSDL, 18 dates, 234 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:42,NSDL file,OK,"Archive_Data_12_23_2026_12_12_51.xls: 2024-05 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:42,NSDL file,OK,"Archive_Data_12_23_2026_12_12_21.xls: 2024-06 from NSDL, 19 dates, 247 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:43,NSDL file,OK,"Archive_Data_12_23_2026_12_12_59.xls: 2024-07 from NSDL, 22 dates, 286 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:43,NSDL file,OK,"Archive_Data_12_23_2026_12_12_12.xls: 2024-08 from NSDL, 21 dates, 273 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:43,NSDL file,OK,"Archive_Data_12_23_2026_12_12_26.xls: 2024-09 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:44,NSDL file,OK,"Archive_Data_12_23_2026_12_12_35.xls: 2024-10 from NSDL, 22 dates, 550 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:44,NSDL file,OK,"Archive_Data_12_23_2026_12_12_47.xls: 2024-11 from NSDL, 18 dates, 450 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:44,NSDL file,OK,"Archive_Data_12_23_2026_12_12_10.xls: 2025-01 from NSDL, 23 dates, 575 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:45,NSDL file,OK,"Archive_Data_12_23_2026_12_12_23 (1).xls: 2025-02 from NSDL, 18 dates, 450 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:45,NSDL file,OK,"Archive_Data_12_23_2026_12_12_34.xls: 2025-03 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:46,NSDL file,OK,"Archive_Data_12_23_2026_12_12_47 (1).xls: 2025-04 from NSDL, 18 dates, 450 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:46,NSDL file,OK,"Archive_Data_12_23_2026_12_12_0.xls: 2025-05 from NSDL, 20 dates, 500 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:46,NSDL file,OK,"Archive_Data_12_23_2026_12_12_13.xls: 2025-06 from NSDL, 21 dates, 525 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:47,NSDL file,OK,"Archive_Data_12_23_2026_12_12_24.xls: 2025-07 from NSDL, 23 dates, 575 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:47,NSDL file,OK,"Archive_Data_12_23_2026_12_12_35 (1).xls: 2025-08 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:48,NSDL file,OK,"Archive_Data_12_23_2026_12_12_48.xls: 2025-09 from NSDL, 20 dates, 500 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:48,NSDL file,OK,"Archive_Data_12_23_2026_12_12_59 (1).xls: 2025-10 from NSDL, 20 dates, 500 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:48,NSDL file,OK,"Archive_Data_12_23_2026_12_12_11.xls: 2025-11 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:49,NSDL file,OK,"Archive_Data_12_23_2026_12_12_26 (1).xls: 2025-12 from NSDL, 22 dates, 550 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:49,NSDL file,OK,"Archive_Data_12_23_2026_12_12_48 (1).xls: 2026-01 from NSDL, 20 dates, 500 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:50,NSDL file,OK,"Archive_Data_12_23_2026_12_12_0 (1).xls: 2026-02 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:50,NSDL file,OK,"Archive_Data_12_23_2026_12_12_13 (1).xls: 2026-03 from NSDL, 18 dates, 450 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:51,NSDL file,OK,"Archive_Data_12_23_2026_12_12_27.xls: 2026-04 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:51,NSDL file,OK,"Archive_Data_12_23_2026_12_12_42.xls: 2026-05 from NSDL, 19 dates, 475 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:51,NSDL file,OK,"Archive_Data_12_23_2026_12_12_53.xls: 2026-06 from NSDL, 21 dates, 525 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:52,NSDL file,OK,"Archive_Data_12_23_2026_12_12_6.xls: 2026-07 from NSDL, 23 dates, 575 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:52,NSDL file,OK,"Archive_Data_12_23_2026_12_12_20.xls: 2026-08 from NSDL, 20 dates, 500 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:53,NSDL file,OK,"Archive_Data_12_23_2026_12_12_35 (2).xls: 2026-09 from NSDL, 21 dates, 525 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:53,NSDL file,OK,"Archive_Data_12_23_2026_12_12_45.xls: 2026-10 from NSDL, 20 dates, 500 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:11:54,CDSL actual,OK,"page shows 2026-12-22: 25 rows added, 0 rows changed"
+2026-12-23 12:11:58,Dashboard,OK,Dashboard.html rebuilt with 1329 reporting dates
+2026-12-23 12:17:22,NSDL file,OK,"Archive_Data_12_23_2026_12_12_4.xls: 2022-01 from NSDL, 20 dates, 260 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:17:22,NSDL file,OK,"NSDL_2021-10.xls: 2021-10 from NSDL, 19 dates, 247 rows added, 0 rows changed, all checks passed"
+2026-12-23 12:17:23,Dashboard,OK,Dashboard.html rebuilt with 1368 reporting dates
+2026-12-23 12:21:34,NSDL file,OK,no new files
+2026-12-23 12:21:35,Dashboard,OK,Dashboard.html rebuilt with 1368 reporting dates
+2026-12-23 12:22:30,MSEI provisional,OK,"page shows 2026-12-22: 0 rows added, 0 differences logged"
+2026-12-23 12:22:30,NSDL file,OK,no new files
+2026-12-23 12:22:31,CDSL actual,OK,"page shows 2026-12-22: 0 rows added, 0 rows changed"
+2026-12-23 12:22:31,Dashboard,OK,Dashboard.html rebuilt with 1368 reporting dates
+2026-12-23 12:24:38,MSEI provisional,OK,"page shows 2026-12-22: 0 rows added, 0 differences logged"
+2026-12-23 12:24:38,NSDL file,OK,"Archive_Data_12_23_2026_12_12_22.xls: 2026-12 from NSDL, 16 dates, 350 rows added, 50 rows changed, all checks passed"
+2026-12-23 12:24:39,CDSL actual,OK,"page shows 2026-12-22: 0 rows added, 0 rows changed"
+2026-12-23 12:24:39,Dashboard,OK,Dashboard.html rebuilt with 1382 reporting dates

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FII and DII Flows</title>
+<style>
+:root{--ink:#191919;--ink2:#5f5f5f;--line:#e2e2e2;--page:#f6f7f9;--navy:#1b3a5c;
+  --sec:#257de0;--pri:#f47230;--tot:#00b894}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+main,header>div{max-width:1240px;margin:auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 0 14px}
+h1{margin:0 0 8px;font-size:24px;color:var(--navy)} h2{margin:0;font-size:18px;color:var(--navy)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 32px;margin:0}.facts div{display:flex;gap:6px}
+.facts dt{color:var(--ink2)}.facts dd{margin:0;font-weight:600}
+.warn{background:#fff6dd;border:1px solid #e9c765;border-radius:6px;padding:10px 14px;margin:16px 0 0}
+.warn ul{margin:4px 0 0;padding-left:20px}
+section,details.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:16px 0}
+.sub{color:var(--ink2);margin:2px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid #c9ced5;border-radius:6px;overflow:hidden}
+.seg button{border:0;border-right:1px solid #c9ced5;background:#fff;padding:5px 11px;font:inherit;cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}.seg button:hover{background:#eef3f8}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #257de0;outline-offset:2px}
+label{display:inline-flex;align-items:center;gap:6px}
+input[type=date]{font:inherit;padding:3px 6px;border:1px solid #c9ced5;border-radius:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.chart{height:360px;overflow:hidden}.empty{height:160px;display:grid;place-items:center;color:var(--ink2);font-size:16px;text-align:center}
+.keys{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--ink2);font-size:13px;margin:2px 0 12px}
+.keys span{display:inline-flex;gap:6px;align-items:center}
+.dl{border:1px solid #c9ced5;background:#fff;border-radius:6px;padding:5px 11px;font:inherit;cursor:pointer}.dl:hover{background:#eef3f8}
+.tw{max-height:290px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 12px;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}
+th{position:sticky;top:0;background:#f2f4f7;font-weight:600}.n{text-align:right}
+[hidden]{display:none!important}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div><h1>FII and DII Flows</h1><dl class="facts" id="facts"></dl><div class="warn" id="warn" role="status" hidden></div></div></header>
+<main id="main"></main>
+<script>/*ECHARTS*/</script>
+<script>
+"use strict";
+const DATA = /*DATA*/;
+
+/* ---------- dates: always text like "2026-12-17" ---------- */
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const toDate = s => new Date(s + "T00:00:00Z"), iso = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = toDate(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const isWeekday = s => { const w = toDate(s).getUTCDay(); return w > 0 && w < 6; };
+const nice = s => `${+s.slice(8)} ${MON[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+const short = s => `${+s.slice(8)} ${MON[+s.slice(5, 7) - 1]} ${s.slice(2, 4)}`;
+const monthName = m => `${MON[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
+const monthEnd = m => iso(new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)));
+function addMonths(s, n) {          // 31 Mar minus 1 month = 28/29 Feb
+  const i = +s.slice(0, 4) * 12 + (+s.slice(5, 7) - 1) + n;
+  const m = `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, "0")}`, e = monthEnd(m);
+  return m + "-" + (s.slice(8) < e.slice(8) ? s.slice(8) : e.slice(8));
+}
+const T = new Date(), TODAY = `${T.getFullYear()}-${String(T.getMonth() + 1).padStart(2, "0")}-${String(T.getDate()).padStart(2, "0")}`;
+
+/* ---------- the day, week, month or year a date belongs to ---------- */
+function period(d, freq, yearType) {
+  if (freq === "day") return { key: d, from: d, to: d, label: nice(d), axis: short(d) };
+  if (freq === "week") {
+    const from = addDays(d, -((toDate(d).getUTCDay() + 6) % 7)), to = addDays(from, 6);
+    return { key: from, from, to, label: `${nice(from)} to ${nice(to)}`, axis: short(from) };
+  }
+  if (freq === "month") { const m = d.slice(0, 7); return { key: m, from: m + "-01", to: monthEnd(m), label: monthName(m), axis: `${MON[+m.slice(5) - 1]} ${m.slice(2, 4)}` }; }
+  let y = +d.slice(0, 4);
+  if (yearType === "cal") return { key: "" + y, from: `${y}-01-01`, to: `${y}-12-31`, label: "" + y, axis: "" + y };
+  if (+d.slice(5, 7) < 4) y--;
+  const name = `FY ${y}-${String(y + 1).slice(2)}`;
+  return { key: name, from: `${y}-04-01`, to: `${y + 1}-03-31`, label: name, axis: name };
+}
+
+/* ---------- numbers ---------- */
+const fmt = (v, unit) => v == null ? "" : v.toLocaleString(unit === "usd" ? "en-US" : "en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const round2 = v => { const r = Math.round(v * 100) / 100; return r === 0 ? 0 : r; };
+const UNIT = { cr: "Rs crore", usd: "US$ million" };
+const complete = new Set(DATA.complete_months);
+
+/* Put the rows of a section into periods. */
+function group(cfg, st) {
+  if (!cfg.rows.length || st.from > st.to) return [];
+  const have = new Map(cfg.rows.map(r => [r.d, r])), latest = cfg.rows[cfg.rows.length - 1].d;
+  // A weekday is "covered" if it has figures, or its whole month is loaded (then it was a holiday).
+  const covered = d => have.has(d) || (cfg.useMonths && complete.has(d.slice(0, 7)));
+  const first = period(st.from, st.freq, st.year).from, last = period(st.to, st.freq, st.year).to, out = [];
+  let cur = null;
+  for (let d = first; d <= last; d = addDays(d, 1)) {
+    const row = have.get(d);
+    if (!row && !isWeekday(d)) continue;
+    if (st.freq === "day" && !row && (covered(d) || d > latest || d < cfg.start)) continue;
+    const p = period(d, st.freq, st.year);
+    if (p.from > latest) break;
+    if (p.to < cfg.start) continue;
+    if (!cur || cur.key !== p.key) out.push(cur = { ...p, rows: [], missing: 0, toDate: false, sum: {} });
+    if (row) cur.rows.push(row);
+    else if (d < cfg.start) cur.late = true;
+    else if (!covered(d)) { if (d > latest) cur.toDate = true; else cur.missing++; }
+  }
+  for (const p of out) {
+    const gaps = p.missing ? [`${p.missing} weekday${p.missing > 1 ? "s" : ""} without data`] : [];
+    if (p.late) gaps.push(`starts ${nice(cfg.start)}`);
+    for (const s of cfg.series) {
+      const rows = p.rows.filter(r => r[s.key]);      // e.g. a day typed in with FII but no DII
+      p.sum[s.key] = rows.length ? round2(rows.reduce((a, r) => a + r[s.key][st.unit === "usd" ? 1 : 0], 0)) : null;
+      if (rows.length < p.rows.length) gaps.push(`${s.name} missing on ${p.rows.length - rows.length} day${p.rows.length - rows.length > 1 ? "s" : ""}`);
+    }
+    const gap = gaps.join(", ");
+    p.partial = st.freq !== "day" && p.rows.length > 0 && (p.toDate || gaps.length > 0);
+    p.status = !p.rows.length ? "No data" : st.freq === "day" ? "" : p.toDate ? "To date" + (gap ? ", " + gap : "") : gap ? "Incomplete, " + gap : "Complete";
+  }
+  return out;
+}
+
+/* ---------- one section = controls + chart + table ---------- */
+function addSection(cfg) {
+  const el = document.createElement("section"); el.id = cfg.id;
+  const seg = (name, items) => `<span class="seg" role="group" aria-label="${name}" data-seg="${name}">${items.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join("")}</span>`;
+  el.innerHTML = `<h2>${cfg.title}</h2><p class="sub">${cfg.sub}</p><div class="body">
+  <div class="bar">${cfg.fixed
+    ? cfg.series.map(s => `<label><i class="sw" style="background:${s.color}"></i>${s.name}</label>`).join("")
+    : cfg.series.map(s => `<label><input type="checkbox" data-s="${s.key}" ${s.on ? "checked" : ""}><i class="sw" style="background:${s.color}"></i>${s.name}</label>`).join("")}
+   ${seg("freq", [["day", "Daily"], ["week", "Weekly"], ["month", "Monthly"], ["year", "Yearly"]])}
+   ${seg("year", [["fin", "Financial year"], ["cal", "Calendar year"]])}
+   ${seg("type", [["bar", "Bars"], ["line", "Line"]])}
+   ${cfg.usd ? seg("unit", [["cr", "Rs crore"], ["usd", "US$ million"]]) : ""}</div>
+  <div class="bar"><label>From <input type="date" data-f="from"></label><label>To <input type="date" data-f="to"></label>
+   ${seg("quick", [["1", "1M"], ["3", "3M"], ["6", "6M"], ["12", "1Y"], ["all", "All"]])}</div>
+  <div class="empty" hidden></div><div class="chart"></div>
+  <div class="keys"><span class="k-none"><i class="sw" style="background:#e9ebee"></i>Grey band: no data loaded</span>
+   <span class="k-part">Paler bars or hollow points: incomplete, or to date</span><span class="k-whole">Dates are widened to whole periods</span><span class="k-note"></span></div>
+  <button type="button" class="dl">Download CSV</button><div class="tw" tabindex="0"><table></table></div></div>`;
+  document.getElementById("main").append(el);
+  const $ = q => el.querySelector(q), body = $(".body");
+  if (!cfg.rows.length) { body.innerHTML = `<div class="empty">${cfg.emptyText || "Waiting for data"}</div>`; return; }
+
+  const latest = cfg.rows[cfg.rows.length - 1].d, earliest = cfg.start;
+  const st = { freq: "day", year: "fin", type: "bar", unit: "cr", quick: "3", from: "", to: "" };
+  const setQuick = q => { st.quick = q; st.to = latest; st.from = q === "all" ? earliest : addDays(addMonths(latest, -q), 1); if (st.from < earliest) st.from = earliest; };
+  setQuick("3");
+  const chart = echarts.init($(".chart"), null, { renderer: "canvas" });
+  new ResizeObserver(() => chart.resize()).observe($(".chart"));
+  let table = [];
+
+  function draw() {
+    for (const s of el.querySelectorAll("[data-seg]")) for (const b of s.children) b.setAttribute("aria-pressed", b.dataset.v === st[s.dataset.seg]);
+    $('[data-seg="year"]').hidden = st.freq !== "year";
+    for (const f of ["from", "to"]) { const i = $(`[data-f=${f}]`); i.value = st[f]; i.min = earliest; i.max = latest; }
+    const on = cfg.series.filter(s => cfg.fixed || $(`[data-s=${s.key}]`).checked), P = group(cfg, st);
+    const filled = P.filter(p => p.rows.length), message = st.from > st.to ? "The From date is after the To date" : !on.length ? "Tick at least one box" : !filled.length ? "No data loaded for these dates" : "";
+    $(".empty").hidden = !message; $(".empty").textContent = message; $(".chart").hidden = !!message;
+    $(".k-none").hidden = !!message || filled.length === P.length;
+    $(".k-part").hidden = !!message || !P.some(p => p.partial); $(".k-whole").hidden = st.freq === "day";
+    let marker = null, note = "";
+    if (cfg.marker) {
+      const m = cfg.marker, exact = m.last_old;
+      const i = P.findIndex(p => p.to >= m.date);
+      if (i > 0) { marker = i; note = exact ? `Line: NSDL's label changed from "Debt" (last used ${nice(exact)}) to "Debt-General Limit" (first used ${nice(m.date)})`
+        : `Line: first loaded date with NSDL's new label "Debt-General Limit" (${nice(m.date)}). The exact changeover is in months not loaded yet`; }
+    }
+    $(".k-note").textContent = message ? "" : note;
+    if (!message) chart.setOption(options(P, on, marker), true);
+    fillTable(P.filter(p => p.rows.length || st.freq !== "day"), on);
+  }
+
+  function options(P, on, marker) {
+    const cats = P.map(p => p.axis), narrow = P.length > 40;
+    const series = on.map((s, si) => ({
+      name: s.name, type: st.type, color: s.color, barMaxWidth: 24, barGap: narrow ? "0%" : "8%", barCategoryGap: "25%", connectNulls: false,
+      lineStyle: { width: 2 }, showSymbol: true, showAllSymbol: true, emphasis: { disabled: true },
+      data: P.map((p, i) => {
+        const v = p.sum[s.key]; if (v == null) return { value: null };
+        const alone = (!P[i - 1] || P[i - 1].sum[s.key] == null) && (!P[i + 1] || P[i + 1].sum[s.key] == null);
+        return st.type === "bar" ? { value: v, itemStyle: { opacity: p.partial ? .5 : 1, borderRadius: narrow ? 0 : v < 0 ? [0, 0, 4, 4] : [4, 4, 0, 0] } }
+          : { value: v, symbol: p.partial ? "emptyCircle" : "circle", symbolSize: alone || !narrow ? 8 : 0 };
+      }),
+      markLine: si ? undefined : { silent: true, symbol: "none", data: [
+        { yAxis: 0, label: { show: false }, lineStyle: { color: "#555", width: 1.5, type: "solid" } },
+        ...(marker == null ? [] : [{ xAxis: marker, label: { formatter: "Debt label changed", color: "#5f5f5f", position: "end" }, lineStyle: { color: "#5f5f5f", width: 1.5, type: [6, 4] } }])] },
+    }));
+    series.push({ type: "bar", xAxisIndex: 1, yAxisIndex: 1, barWidth: "101%", silent: true, z: 0, itemStyle: { color: "#eef0f3" }, tooltip: { show: false }, data: P.map(p => p.rows.length ? null : 1) });
+    return {
+      animation: false, textStyle: { fontFamily: '"Segoe UI",system-ui,sans-serif' },
+      grid: { left: 12, right: 18, top: 34, bottom: 8, containLabel: true },
+      xAxis: [{ type: "category", data: cats, axisTick: { show: false }, axisLine: { onZero: false, lineStyle: { color: "#c2c2c2" } },
+        axisLabel: { color: "#5f5f5f", hideOverlap: true, formatter: (v, i) => P[i] && P[i].partial ? v + "\n" + (P[i].toDate ? "to date" : "incomplete") : v } },
+        { type: "category", data: cats, show: false }],
+      yAxis: [{ type: "value", name: UNIT[st.unit], nameTextStyle: { color: "#5f5f5f", align: "left" }, axisLabel: { color: "#5f5f5f", formatter: v => v.toLocaleString(st.unit === "usd" ? "en-US" : "en-IN") }, splitLine: { lineStyle: { color: "#e7e7e7" } } },
+        { type: "value", min: 0, max: 1, show: false }],
+      tooltip: { trigger: "axis", axisPointer: { type: st.type === "bar" ? "shadow" : "line" }, confine: true,
+        formatter: a => { const p = P[(Array.isArray(a) ? a[0] : a).dataIndex]; if (!p) return "";
+          return `<b>${p.label}</b>${p.status ? `<br>${p.status}` : ""}` + (p.rows.length ? on.map(s => `<br><i class="sw" style="background:${s.color}"></i> ${s.name}: <b>${fmt(p.sum[s.key], st.unit) || "no data"}</b>`).join("") + `<br>${UNIT[st.unit]}` + (cfg.tip ? cfg.tip(p) : "") : ""); } },
+      series,
+    };
+  }
+
+  function fillTable(P, on) {
+    const daily = st.freq === "day", u = UNIT[st.unit];
+    const head = [daily ? cfg.dateName : "Period", ...(daily ? cfg.dayCols.map(c => c[0]) : ["Days with data", "Status"]), ...on.map(s => `${s.name} (${u})`), ...(cfg.extra || []).map(c => c[0])];
+    const textCols = 1 + (daily ? cfg.dayCols.length : 2);
+    table = [head, ...P.slice().reverse().map(p => [daily ? nice(p.key) : p.label, ...(daily ? cfg.dayCols.map(c => c[1](p.rows[0])) : [p.rows.length, p.status]), ...on.map(s => p.sum[s.key]), ...(cfg.extra || []).map(c => p.rows.length ? c[1](p) : null)])];
+    const cell = (v, i) => i < textCols ? `<td>${v}</td>` : `<td class="n">${typeof v === "string" ? v : v == null ? "" : fmt(v, st.unit)}</td>`;
+    $("table").innerHTML = `<thead><tr>${head.map((h, i) => `<th class="${i < textCols ? "" : "n"}">${h}</th>`).join("")}</tr></thead><tbody>${table.slice(1).map(r => `<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody>`;
+  }
+
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-seg] button");
+    if (b) { const k = b.parentNode.dataset.seg; if (k === "quick") setQuick(b.dataset.v); else st[k] = b.dataset.v; draw(); }
+    if (e.target.closest(".dl")) {
+      const text = table.map(r => r.map(v => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(",")).join("\r\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv" }));
+      a.download = `${cfg.id}_${st.freq}_${st.from}_to_${st.to}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+  });
+  el.addEventListener("change", e => { const f = e.target.dataset.f; if (f) { if (!e.target.value) { draw(); return; } st[f] = e.target.value; st.quick = ""; } draw(); });
+  draw();
+}
+
+/* ---------- the four sections ---------- */
+const routes = k => [{ key: k + "_sec", name: "Secondary", color: "var(--sec)" }, { key: k + "_pri", name: "Primary", color: "var(--pri)" }, { key: k + "_tot", name: "Total", color: "var(--tot)", on: true }];
+const css = getComputedStyle(document.documentElement), solid = list => list.map(s => ({ ...s, color: s.color.replace(/var\((.+)\)/, (_, v) => css.getPropertyValue(v).trim()) }));
+const actual = { rows: DATA.actual, start: DATA.start, useMonths: true, usd: true, dateName: "NSDL date", dayCols: [["Source", r => r.src]] };
+addSection({ ...actual, id: "fii_equity", title: "FII Equity", sub: "Net investment, as reported by NSDL or CDSL. Each date covers trades up to the previous trading day.", series: solid(routes("eq")) });
+addSection({ ...actual, id: "fii_debt", title: "FII Debt", sub: 'Net investment in "Debt-General Limit", and the older "Debt" line before the label changed. FAR and VRR are not included.', series: solid(routes("debt")), marker: DATA.label_change });
+addSection({ id: "provisional", title: "Provisional FII and DII", sub: `Provisional net cash market figures, from ${nice(DATA.prov_start)}. Each date is the trading day itself.`,
+  rows: DATA.provisional, start: DATA.prov_start, dateName: "Trading date", dayCols: [["Source", r => r.src]],
+  series: solid([{ key: "fii", name: "FII", color: "var(--sec)", on: true }, { key: "dii", name: "DII", color: "var(--pri)", on: true }]) });
+const good = DATA.pairs.filter(p => !p.check.length).map(p => ({ ...p, actual: [p.act], provisional: [p.prov] })), doubtful = DATA.pairs.filter(p => p.check.length);
+addSection({ id: "actual_vs_provisional", title: "FII Actual vs Provisional", fixed: true,
+  sub: "Equity bought and sold on the stock exchange, net Rs crore. Each provisional date is matched with the next NSDL date. Periods use the provisional date."
+    + (doubtful.length ? ` Left out, please check: ${doubtful.map(p => `${nice(p.d)} (next NSDL date held is ${nice(p.nsdl_date)})`).join(", ")}.` : ""),
+  rows: good, start: DATA.prov_start, dateName: "Provisional date", emptyText: "Waiting for data",
+  dayCols: [["All provisional dates", r => r.prov_dates.map(nice).join(" + ")], ["NSDL date", r => nice(r.nsdl_date)]],
+  series: solid([{ key: "actual", name: "Actual", color: "var(--sec)" }, { key: "provisional", name: "Provisional", color: "var(--pri)" }]),
+  extra: [["Difference (Rs crore)", p => round2(p.sum.actual - p.sum.provisional)], ["Difference %", p => p.sum.provisional === 0 ? "-" : fmt((p.sum.actual - p.sum.provisional) / Math.abs(p.sum.provisional) * 100) + "%"]],
+  tip: p => `<br>Difference: <b>${fmt(round2(p.sum.actual - p.sum.provisional))}</b>` + (p.rows.length === 1 ? `<br>NSDL date: ${nice(p.rows[0].nsdl_date)}` : "") });
+
+/* ---------- top of page, warnings and missing dates ---------- */
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const lastA = DATA.actual.at(-1), lastP = DATA.provisional.at(-1);
+  const u = DATA.last_update;
+  document.getElementById("facts").innerHTML = [["Last update", u ? `${nice(u.slice(0, 10))}, ${u.slice(11, 16)}` : "never"], ["Latest actual", lastA ? `${nice(lastA.d)} (${lastA.src})` : "none"], ["Latest provisional", lastP ? nice(lastP.d) : "none"]]
+    .map(([a, b]) => `<div><dt>${a}:</dt><dd>${b}</dd></div>`).join("");
+  const weekdays = (a, b) => { const o = []; for (let d = a; d < b; d = addDays(d, 1)) if (isWeekday(d)) o.push(d); return o; };
+  // Months that should be complete by now but are not, written as ranges.
+  const ranges = []; let total = 0;
+  for (let m = DATA.start.slice(0, 7), open = null; m <= TODAY.slice(0, 7); m = addMonths(m + "-01", 1).slice(0, 7)) {
+    if (m < TODAY.slice(0, 7) && !complete.has(m)) { total++; if (open) open[1] = m; else ranges.push(open = [m, m]); } else open = null;
+  }
+  const missing = ranges.map(([a, b]) => a === b ? monthName(a) : `${monthName(a)} to ${monthName(b)}`).join("; ");
+  const w = DATA.problems.map(p => `${esc(p.step)} (${esc(p.time.slice(0, 16))}): ${esc(p.message)}`);
+  for (const [name, row] of [["Actual", lastA], ["Provisional", lastP]]) if (row) { const n = weekdays(addDays(row.d, 1), TODAY).length; if (n > 2) w.push(`${name} figures look old: nothing for the last ${n} weekdays.`); }
+  if (total) w.push(`${total} month${total > 1 ? "s are" : " is"} not loaded yet: ${missing}. Totals for those periods are incomplete.`);
+  if (w.length) { const box = document.getElementById("warn"); box.hidden = false; box.innerHTML = `<b>⚠ Needs attention</b><ul>${w.map(x => `<li>${x}</li>`).join("")}</ul>`; }
+  const have = new Set(DATA.actual.map(r => r.d)), holidays = DATA.complete_months.flatMap(m => weekdays(m + "-01", addDays(monthEnd(m), 1))).filter(d => !have.has(d));
+  const hp = new Set(DATA.provisional.map(r => r.d)), missed = lastP ? weekdays(DATA.prov_start, lastP.d).filter(d => !hp.has(d)) : [];
+  const box = document.createElement("details"); box.className = "box";
+  box.innerHTML = `<summary>Weekdays without data</summary><p><b>Actual, in fully loaded months</b> (normally holidays): ${holidays.map(nice).join(", ") || "none"}</p>
+   <p><b>Provisional</b> (holiday or missed; add missed days in manual_provisional.csv): ${missed.map(nice).join(", ") || "none"}</p>`;
+  document.getElementById("main").append(box);
+})();
+</script>
+</body>
+</html>
