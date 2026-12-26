@@ -98,3 +98,15 @@
 2026-12-23 12:24:38,NSDL file,OK,"Archive_Data_12_23_2026_12_12_22.xls: 2026-12 from NSDL, 16 dates, 350 rows added, 50 rows changed, all checks passed"
 2026-12-23 12:24:39,CDSL actual,OK,"page shows 2026-12-22: 0 rows added, 0 rows changed"
 2026-12-23 12:24:39,Dashboard,OK,Dashboard.html rebuilt with 1382 reporting dates
+2026-12-26 17:14:27,MSEI provisional,OK,"page shows 2026-12-24: 2 rows added, 0 differences logged"
+2026-12-26 17:14:27,NSDL file,OK,no new files
+2026-12-26 17:14:29,CDSL actual,OK,"page shows 2026-12-24: 25 rows added, 0 rows changed"
+2026-12-26 17:14:33,Dashboard,OK,Dashboard.html rebuilt with 1383 reporting dates
+2026-12-26 17:16:55,MSEI provisional,OK,"page shows 2026-12-24: 0 rows added, 0 differences logged"
+2026-12-26 17:16:55,NSDL file,OK,"Archive_Data_12_26_2026_17_12_3.xls: 2026-12 from NSDL, 18 dates, 25 rows added, 25 rows changed, all checks passed"
+2026-12-26 17:16:56,CDSL actual,OK,"page shows 2026-12-24: 0 rows added, 0 rows changed"
+2026-12-26 17:16:56,Dashboard,OK,Dashboard.html rebuilt with 1384 reporting dates
+2026-12-26 17:23:57,MSEI provisional,OK,"page shows 2026-12-24: 0 rows added, 0 differences logged"
+2026-12-26 17:23:57,NSDL file,OK,no new files
+2026-12-26 17:23:58,CDSL actual,OK,"page shows 2026-12-24: 0 rows added, 0 rows changed"
+2026-12-26 17:23:58,Dashboard,OK,Dashboard.html rebuilt with 1384 reporting dates
