@@ -8,3 +8,5 @@ raw_cache/
 # Your own NSDL downloads (the figures are kept in data/)
 nsdl_files/*
 !nsdl_files/.gitkeep
+# Your own copy of the dashboard, with the CSV download button
+My_Dashboard.html

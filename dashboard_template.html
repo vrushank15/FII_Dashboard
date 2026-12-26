@@ -46,6 +46,7 @@ summary{cursor:pointer;font-weight:600;color:var(--navy)}
 <script>
 "use strict";
 const DATA = /*DATA*/;
+const DOWNLOAD = /*DOWNLOAD*/;
 
 /* ---------- dates: always text like "2026-12-17" ---------- */
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -136,7 +137,7 @@ function addSection(cfg) {
   <div class="empty" hidden></div><div class="chart"></div>
   <div class="keys"><span class="k-none"><i class="sw" style="background:#e9ebee"></i>Grey band: no data loaded</span>
    <span class="k-part">Paler bars or hollow points: incomplete, or to date</span><span class="k-whole">Dates are widened to whole periods</span><span class="k-note"></span></div>
-  <button type="button" class="dl">Download CSV</button><div class="tw" tabindex="0"><table></table></div></div>`;
+  ${DOWNLOAD ? '<button type="button" class="dl">Download CSV</button>' : ""}<div class="tw" tabindex="0"><table></table></div></div>`;
   document.getElementById("main").append(el);
   const $ = q => el.querySelector(q), body = $(".body");
   if (!cfg.rows.length) { body.innerHTML = `<div class="empty">${cfg.emptyText || "Waiting for data"}</div>`; return; }

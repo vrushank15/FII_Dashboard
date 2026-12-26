@@ -1,10 +1,12 @@
 """
-make_dashboard.py - builds Dashboard.html from the CSV files in "data".
+make_dashboard.py - builds two pages from the CSV files in "data":
+    Dashboard.html      for the website, without the CSV download button
+    My_Dashboard.html   for your own PC, with the button (never uploaded to GitHub)
 
 update.py runs this at the end of every update. To rebuild only the page:
     .venv\\Scripts\\python.exe make_dashboard.py
 
-The result is ONE file: the figures, the chart library (ECharts) and the page
+Each page is ONE file: the figures, the chart library (ECharts) and the page
 design are all pasted into it, so it opens with a double-click, offline.
 """
 import calendar
@@ -124,11 +126,12 @@ def build(store, run_started=None):
     # "<" is written as \u003c so no text in the data can end the script early.
     page = page.replace("/*DATA*/", json.dumps(data).replace("<", "\\u003c"))
     page = page.replace("/*ECHARTS*/", library)
-    target = store.root / "Dashboard.html"
-    temp = target.with_suffix(".tmp")
-    temp.write_text(page, encoding="utf-8")
-    os.replace(temp, target)
-    store.log("Dashboard", "OK", f"Dashboard.html rebuilt with {len(days)} reporting dates")
+    for name, download in [("Dashboard.html", "false"), ("My_Dashboard.html", "true")]:
+        target = store.root / name
+        temp = target.with_suffix(".tmp")
+        temp.write_text(page.replace("/*DOWNLOAD*/", download), encoding="utf-8")
+        os.replace(temp, target)
+    store.log("Dashboard", "OK", f"Dashboard.html and My_Dashboard.html rebuilt with {len(days)} reporting dates")
     return True
 
 

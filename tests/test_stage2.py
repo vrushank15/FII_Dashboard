@@ -13,6 +13,7 @@ from unittest import mock
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT))
 
+import make_dashboard
 from checks import BadData, to_number_text
 from sources import cdsl, msei, nsdl_file
 from storage import Store
@@ -243,6 +244,15 @@ class CdslArchive(Base):
         self.assertEqual({r["category"] for r in debt}, {"Debt-General Limit"})
         self.assertEqual({r["source"] for r in rows}, {"CDSL"})
         self.assertIn("2026-11-03", self.store.read("nsdl_notes")[0]["note"])
+
+
+class Dashboard(Base):
+    def test_only_private_page_has_download(self):
+        make_dashboard.build(self.store)
+        public = (self.store.root / "Dashboard.html").read_text(encoding="utf-8")
+        private = (self.store.root / "My_Dashboard.html").read_text(encoding="utf-8")
+        self.assertIn("const DOWNLOAD = false;", public)
+        self.assertIn("const DOWNLOAD = true;", private)
 
 
 class Backups(Base):

@@ -2,7 +2,7 @@
 
 A small Python project that tracks foreign (FII/FPI) and domestic (DII) institutional investment in India, with an offline dashboard.
 
-**[Open the dashboard](Dashboard.html)**: download the file and double-click it. It works without internet.
+**[Open the dashboard](https://vrushank15.github.io/FII_Dashboard/)**
 
 ## What it holds
 
@@ -18,7 +18,7 @@ All figures are in [`data/`](data/): `nsdl_actual.csv` is the master file of dai
 - **FII Equity** and **FII Debt**: secondary, primary and total, daily, weekly, monthly or yearly (financial or calendar year), in Rs crore or US$ million
 - **Provisional FII and DII**
 - **FII Actual vs Provisional**: each provisional day matched with the next NSDL reporting date
-- Missing data shows as a gap, never as zero. Every chart has a table and a CSV download
+- Missing data shows as a gap, never as zero. Every chart has a table
 
 ## Checks
 
