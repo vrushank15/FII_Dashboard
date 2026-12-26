@@ -54,6 +54,7 @@ class Nsdl(Base):
     def test_import_and_total_row(self):
         self.put("a.xls", NOVEMBER, 1)
         self.assertTrue(nsdl_file.import_folder(self.store))
+        self.assertFalse((self.store.nsdl_folder / "a.xls").exists())
         rows = self.store.read("nsdl_actual")
         self.assertEqual(len(rows), 19 * 25)
         total = [r for r in rows if r["date"] == "2026-11-02" and r["category"] == "Total"]
@@ -64,8 +65,10 @@ class Nsdl(Base):
         self.put("a.xls", NOVEMBER, 1)
         nsdl_file.import_folder(self.store)
         before = self.snapshot()
+        self.put("a.xls", NOVEMBER, 1)      # the same download again
         nsdl_file.import_folder(self.store)
         self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.store.nsdl_folder / "a.xls").exists())
 
     def test_damaged_files_rejected(self):
         self.put("a.xls", NOVEMBER, 1)
@@ -85,6 +88,7 @@ class Nsdl(Base):
                 self.put(f"bad{number}.xls", content, 10 + number)
                 self.assertFalse(nsdl_file.import_folder(self.store))
                 self.assertEqual(before, self.snapshot())
+                self.assertTrue((self.store.nsdl_folder / f"bad{number}.xls").exists())
 
     def revised(self):
         """A consistent revision: move 1.00 crore of 02-Nov equity sales out of

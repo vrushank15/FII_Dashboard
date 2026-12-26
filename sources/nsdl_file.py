@@ -5,6 +5,8 @@ nsdl_file.py - reads the monthly files you place in the nsdl_files folder:
 
 One file holds one month: every reporting date, then "Total for <month>",
 then "Total for <year>", then footnotes.
+
+A file is deleted once its figures are saved. Files with errors are kept.
 """
 import datetime as dt
 import hashlib
@@ -211,6 +213,14 @@ def save_totals_and_notes(store, report):
     store.write("nsdl_notes", sorted(notes, key=lambda n: n["month"]))
 
 
+def delete_file(store, path):
+    try:
+        path.unlink()
+    except OSError:     # Windows refuses while the file is open, e.g. in Excel
+        store.log("NSDL file", "WARNING", f"{path.name} is saved but could not be deleted; "
+                                          "close it and the next run will delete it")
+
+
 def import_folder(store):
     """Read every new file in nsdl_files, oldest first. Returns True if all were fine."""
     done = store.read("nsdl_files")
@@ -223,6 +233,7 @@ def import_folder(store):
         content = path.read_bytes()
         fingerprint = hashlib.sha256(content).hexdigest()
         if fingerprint in seen:
+            delete_file(store, path)
             continue
         new_files += 1
         try:
@@ -263,6 +274,7 @@ def import_folder(store):
                                               f"NSDL (NSDL kept), for example {differences[0]}")
         store.log("NSDL file", "OK", f"{path.name}: {month} from {source}, {dates} dates, "
                                      f"{added} rows added, {changed} rows changed, all checks passed")
+        delete_file(store, path)
     if not new_files:
         store.log("NSDL file", "OK", "no new files")
     return all_ok
